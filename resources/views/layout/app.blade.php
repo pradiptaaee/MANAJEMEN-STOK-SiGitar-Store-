@@ -24,7 +24,7 @@
             <a class="nav-link" href="">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">User</a>
+            <a class="nav-link" href="{{ route('user.index') }}">User</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="{{ route('produk.index') }}">Produk</a>
