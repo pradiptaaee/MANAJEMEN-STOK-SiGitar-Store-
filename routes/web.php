@@ -9,8 +9,17 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::delete('/produk/{id}', [ProdukController::class, 'destroy'])->name('produk.destroy');
 
 
+// Menampilkan form edit
+Route::get('/produk/{id}/edit', [ProdukController::class, 'edit'])->name('produk.edit');
+
+// Memperbarui data
+Route::put('/produk/{id}', [ProdukController::class, 'update'])->name('produk.update');
+
+Route::get('/produk/create', [ProdukController::class, 'create'])->name('produk.create');
+Route::post('/produk', [ProdukController::class, 'store'])->name('produk.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('logout', [UserController::class, 'logout'])->name('user.logout');

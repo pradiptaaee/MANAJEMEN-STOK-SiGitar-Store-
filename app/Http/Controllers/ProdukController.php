@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kategori;
 use App\Models\produk;
 use Illuminate\Http\Request;
 
@@ -28,7 +29,8 @@ class ProdukController extends Controller
      */
     public function create()
     {
-        //
+        $kategori = Kategori::all();
+        return view('produk.create', compact('kategori'));
     }
 
     /**
@@ -36,7 +38,22 @@ class ProdukController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Validasi data
+        $validated = $request->validate([
+            'nama_produk' => 'required|max:255',
+            'tipe' => 'required|max:255',
+            'id_kategori' => 'required|exists:tb_kategori,id_kategori',
+            'harga_beli' => 'required|numeric',
+            'harga_jual' => 'required|numeric',
+            'kelengkapan' => 'required|max:255',
+            'stok' => 'required|numeric',
+        ]);
+
+        // Simpan data ke database
+        Produk::create($validated);
+
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('produk.index')->with('success', 'Produk berhasil ditambahkan!');
     }
 
     /**
@@ -50,24 +67,56 @@ class ProdukController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(produk $produk)
+    public function edit($id)
     {
-        //
+        // Cari data produk berdasarkan id
+        $produk = Produk::findOrFail($id);
+
+        // Ambil data kategori untuk dropdown
+        $kategori = Kategori::all();
+
+        // Kirim data ke view
+        return view('produk.edit', compact('produk', 'kategori'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, produk $produk)
+    public function update(Request $request, $id)
     {
-        //
+        // Validasi input
+        $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'tipe' => 'required|string|max:255',
+            'id_kategori' => 'required|integer',
+            'harga_beli' => 'required|integer',
+            'harga_jual' => 'required|integer',
+            'kelengkapan' => 'required|string',
+            'stok' => 'required|integer',
+        ]);
+
+        // Cari data produk berdasarkan id
+        $produk = Produk::findOrFail($id);
+
+        // Update data produk
+        $produk->update($request->all());
+
+        // Redirect dengan pesan sukses
+        return redirect()->route('produk.index')->with('success', 'Produk berhasil diperbarui!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(produk $produk)
+    public function destroy($id)
     {
-        //
+        // Cari data produk berdasarkan id
+        $produk = Produk::findOrFail($id);
+
+        // Hapus data
+        $produk->delete();
+
+        // Redirect dengan pesan sukses
+        return redirect()->route('produk.index')->with('success', 'Produk berhasil dihapus!');
     }
 }

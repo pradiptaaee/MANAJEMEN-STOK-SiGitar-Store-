@@ -5,4 +5,8 @@
     @else 
         <p>Welcome</p>
     @endauth 
+
+    <div class="container">
+        
+    </div>
 @endsection
