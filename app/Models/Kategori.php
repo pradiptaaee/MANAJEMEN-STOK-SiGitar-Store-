@@ -10,7 +10,7 @@ class Kategori extends Model
     use HasFactory;
 
     protected $table = 'tb_kategori'; // Nama tabel di database
-
+    protected $primaryKey = 'id_kategori';
     protected $fillable = [
         'nama_kategori', 
     ];

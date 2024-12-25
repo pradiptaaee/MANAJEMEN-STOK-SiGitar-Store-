@@ -2,14 +2,12 @@
 
 @section('content')
 <div class="container">
-    <h1 class="mb-4">Tambah Produk</h1>
-
     <!-- Pesan Error Validasi -->
     @if ($errors->any())
     <div class="alert alert-danger">
         <ul>
             @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
+                <li>{{ $error }}</li>
             @endforeach
         </ul>
     </div>
@@ -19,17 +17,17 @@
         @csrf
         <div class="mb-3">
             <label for="nama_produk" class="form-label">Nama Produk</label>
-            <input type="text" name="nama_produk" id="nama_produk" class="form-control" value="{{ old('nama_produk') }}" required>
+            <input type="text" name="nama_produk" id="nama_produk" class="form-control" value="{{ old('nama_produk') }}" >
         </div>
 
         <div class="mb-3">
             <label for="tipe" class="form-label">Tipe</label>
-            <input type="text" name="tipe" id="tipe" class="form-control" value="{{ old('tipe') }}" required>
+            <input type="text" name="tipe" id="tipe" class="form-control" value="{{ old('tipe') }}" >
         </div>
 
         <div class="mb-3">
             <label for="id_kategori" class="form-label">Kategori</label>
-            <select name="id_kategori" id="id_kategori" class="form-select" required>
+            <select name="id_kategori" id="id_kategori" class="form-select" >
                 <option value="" disabled selected>Pilih Kategori</option>
                 @foreach($kategori as $k)
                 <option value="{{ $k->id_kategori }}" {{ old('id_kategori') == $k->id_kategori ? 'selected' : '' }}>{{ $k->nama_kategori }}</option>
@@ -39,22 +37,22 @@
 
         <div class="mb-3">
             <label for="harga_beli" class="form-label">Harga Beli</label>
-            <input type="number" name="harga_beli" id="harga_beli" class="form-control" value="{{ old('harga_beli') }}" required>
+            <input type="number" name="harga_beli" id="harga_beli" class="form-control" value="{{ old('harga_beli') }}" >
         </div>
 
         <div class="mb-3">
             <label for="harga_jual" class="form-label">Harga Jual</label>
-            <input type="number" name="harga_jual" id="harga_jual" class="form-control" value="{{ old('harga_jual') }}" required>
+            <input type="number" name="harga_jual" id="harga_jual" class="form-control" value="{{ old('harga_jual') }}" >
         </div>
 
         <div class="mb-3">
             <label for="kelengkapan" class="form-label">Kelengkapan</label>
-            <input type="text" name="kelengkapan" id="kelengkapan" class="form-control" value="{{ old('kelengkapan') }}" required>
+            <input type="text" name="kelengkapan" id="kelengkapan" class="form-control" value="{{ old('kelengkapan') }}" >
         </div>
 
         <div class="mb-3">
             <label for="stok" class="form-label">Stok</label>
-            <input type="number" name="stok" id="stok" class="form-control" value="{{ old('stok') }}" required>
+            <input type="number" name="stok" id="stok" class="form-control" value="{{ old('stok') }}" >
         </div>
 
         <button type="submit" class="btn btn-primary">Simpan</button>

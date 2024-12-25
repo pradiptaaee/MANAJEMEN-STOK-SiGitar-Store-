@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h1>Edit Produk</h1>
+    <!-- <h1>{{$title}}</h1> -->
 
     <!-- Tampilkan pesan error -->
     @if ($errors->any())

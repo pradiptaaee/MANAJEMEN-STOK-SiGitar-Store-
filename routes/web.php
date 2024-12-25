@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CVController;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\M4Controller;
 use App\Http\Controllers\M5Controller;
 use App\Http\Controllers\Maju4Controller;
@@ -9,22 +10,29 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+
+// Route::get('kategori', [KategoriController::class, 'index'])->name('kategori.index');
+
 Route::delete('/produk/{id}', [ProdukController::class, 'destroy'])->name('produk.destroy');
 
 
 // Menampilkan form edit
+Route::get('/kategori/{id}/edit', [KategoriController::class, 'edit'])->name('kategori.edit');
 Route::get('/produk/{id}/edit', [ProdukController::class, 'edit'])->name('produk.edit');
 
 // Memperbarui data
 Route::put('/produk/{id}', [ProdukController::class, 'update'])->name('produk.update');
 
+Route::get('/kategori/create', [KategoriController::class, 'create'])->name('kategori.create');
 Route::get('/produk/create', [ProdukController::class, 'create'])->name('produk.create');
+Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
 Route::post('/produk', [ProdukController::class, 'store'])->name('produk.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('logout', [UserController::class, 'logout'])->name('user.logout');
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::resource('produk', ProdukController::class);
+    Route::resource('kategori', KategoriController::class);
     Route::get('user', [UserController::class, 'index'])->name('user.index');
 });
 

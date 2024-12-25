@@ -13,7 +13,7 @@
 </head>
 
 <body>
-  <nav class="navbar navbar-expand-lg mb-3 px-4 py-3 ">
+  <nav class="navbar navbar-expand-lg mb-3  ">
     <div class="container-fluid">
       <div class="logo">
         <img src="../asset/logoSiGitar2.png" alt="" class="logoimg">
@@ -34,6 +34,9 @@
             <a class="nav-link text-info" href="{{ route('produk.index') }}">Produk</a>
           </li>
           <li class="nav-item">
+            <a class="nav-link text-info" href="{{ route('kategori.index') }}">Kategori</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link text-info" href="#">Password</a>
           </li>
           <li class="nav-item">
@@ -42,10 +45,15 @@
         </ul>
       </div>
     </div>
+    <div class="">
+      <img src="asset/ce.jpeg" alt="foto" class="profil" style="width: 50px; height:50px;">
+    </div>
   </nav>
 
   <div class="container">
-    <h1>{{ $title }}</h1>
+    <h1>
+      {{ $title }}
+    </h1>
     @yield('content')
   </div>
 </body>

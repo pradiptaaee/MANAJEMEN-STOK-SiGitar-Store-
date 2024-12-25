@@ -29,8 +29,9 @@ class ProdukController extends Controller
      */
     public function create()
     {
+        $title = 'Tambah Produk';
         $kategori = Kategori::all();
-        return view('produk.create', compact('kategori'));
+        return view('produk.create', compact('kategori', 'title'));
     }
 
     /**
@@ -52,8 +53,14 @@ class ProdukController extends Controller
         // Simpan data ke database
         Produk::create($validated);
 
-        // Redirect ke halaman index dengan pesan sukses
-        return redirect()->route('produk.index')->with('success', 'Produk berhasil ditambahkan!');
+
+        $produk = new produk($request->all());
+        $produk->save();
+        return redirect()
+        ->route('produk.index')
+        ->with(['message' => 'data berasil ditambah']); // Redirect ke halaman index dengan pesan sukses
+
+       
     }
 
     /**
@@ -69,6 +76,7 @@ class ProdukController extends Controller
      */
     public function edit($id)
     {
+        $title = 'Edit Produk';
         // Cari data produk berdasarkan id
         $produk = Produk::findOrFail($id);
 
@@ -76,7 +84,7 @@ class ProdukController extends Controller
         $kategori = Kategori::all();
 
         // Kirim data ke view
-        return view('produk.edit', compact('produk', 'kategori'));
+        return view('produk.edit', compact('title', 'produk', 'kategori'));
     }
 
     /**

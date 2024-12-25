@@ -46,11 +46,10 @@
                 <td>{{ $produk->harga_jual }}</td>
                 <td>{{ $produk->kelengkapan }}</td>
                 <td>{{ $produk->stok }}</td>
-                <td> <a href="{{ route('produk.edit', $produk->id_produk) }}" class="btn btn-warning">Edit</a>|
+                <td> <a href="{{ route('produk.edit', $produk->id_produk) }}" class="btn btn-warning">Ubah</a>
                     <form action="{{ route('produk.destroy', $produk->id_produk) }}" method="POST" style="display: inline-block;">
                         @csrf
                         @method('DELETE')
-
                         <button type="submit" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus produk ini?')">
                             Hapus
                         </button>
