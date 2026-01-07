@@ -1,0 +1,91 @@
+html,*{
+    padding: 0;
+    margin: 0;
+    
+}
+
+
+
+.banner{
+    height: 100vh;
+    display:flex;
+    align-items: center;
+    background: url('../asset/bgpage.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+.login-box{
+    background: #daeefd1c;
+    box-shadow: -4px 2px 10px #222222;
+    padding: 2rem;
+    padding-top: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(7px);
+}
+
+.login-box .card-header{
+    font-weight: bold;
+}
+
+
+.login-box .user-box {
+    position: relative;
+}
+
+.login-box .user-box input {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #fff;
+    border: none;
+    border-bottom: 1px solid #fff;
+    outline: none;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.login-box .user-box label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #fff;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.login-box .user-box input:focus~label,
+.login-box .user-box input:active~label {
+    top: -20px;
+    left: 0;
+    color: rgb(7, 118, 222);
+    font-size: 12px;
+}
+
+.login-box .user-box i{
+    position: absolute;
+    color: #fff;
+    top: 16px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.login-box .card-footer button{
+    background: #0b82c7;
+    color: #fff;
+}
+.login-box .card-footer button:hover{
+    background: #2ad7f2;
+    box-shadow: 1px 1px 5px 2px #2ad7f2;
+    color: #fff;
+    transition: .5s ease;
+}
+
+.login-box .card-footer p{
+    font-size: 10px;
+    color: #c0c0c0;
+}

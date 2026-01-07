@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('tb_penjualan', function (Blueprint $table) {
             $table->id('id_penjualan');
-            $table->string('tanggal');
+            $table->date('tanggal');
             $table->bigInteger('id_produk');
+            $table->bigInteger('harga');
+            $table->bigInteger('jumlah');
+            $table->bigInteger('total');
             $table->bigInteger('id_user');
-            $table->string('jumlah');
-            $table->string('keterangan');
+            
             $table->timestamps();
         });
     }

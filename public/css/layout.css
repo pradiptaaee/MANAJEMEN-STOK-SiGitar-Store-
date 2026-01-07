@@ -1,6 +1,20 @@
+@import "tailwindcss";
+
 .navbar{
-    background: rgb(32, 37, 52);
-    padding: 7%;
+    background: rgb(13, 16, 49);
+}
+
+.banner{
+    background  : url(../asset/Group5.png) no-repeat center center;
+    background-size: cover;
+    padding-top: 15%;
+    padding-bottom: 10%;
+}
+
+.tombol{
+    background-color: rgb(13, 16, 49);
+    color: rgb(13, 202, 240);
+    margin-top: 7%;
 }
 
 .logo{
@@ -13,18 +27,35 @@
     width: 50px;
 }
 
-#navbarNav .nav-link{
-    font-size: 16px;
-    
+.textLogo{
+    color:rgb(13, 202, 240) ;
 }
 
+#navbarNav .nav-link{
+    font-size: 16px;
+    color: rgb(13, 202, 240);
+}  
+#navbarNav .nav-link:hover{
+    color: rgb(13, 240, 229);
+}
+
+
+
+
+
 /* produk */
-.card-header{
+/* .card-header{
     background: rgb(32, 37, 52);
 }
 
 .profil{
     width: 50px;
     height: 50px;
-}
+} */
+
+/* .home{
+    background: green;
+    width: 100%;
+    height: 100vh;
+} */ 
 
